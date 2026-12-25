@@ -52,23 +52,20 @@ If every \(S_j\) had norm strictly below \((k+r)/3\), then every eigenvalue \(t\
 
 ## Verification
 
-The supplied Lean files check the cubic-root calculation and the scalar moment-to-support argument. Lean also checks the crossing estimate in TernaryCompression.lean and the two-matrix cyclic trace expansions at powers four and five in CyclicWordTrace.lean. The remaining formalization is to assemble the full moments of the sum over all settings from those ingredients. The independent exact-arithmetic replay computes every selection in two four-setting examples, including a system with unequal ranks and zero outcomes. It checks moments zero through five and the paired fourth- and fifth-moment corrections.
+The Lean files check the full trace-moment argument and the exact registered statement restricted to three outcomes. The theorem `TernarySelected.three_outcomes_extension` gives a common largest root, the lower bound for every projective tuple, and equality for tuples satisfying the registered spectral condition. It permits zero outcomes and unequal ranks in the lower bound. The spectral equality uses the same mathematical implication as AlyciaBHZ's independent contribution to the topic. The independent exact-arithmetic replay covers two four-setting examples, including a system with unequal ranks and zero outcomes. It checks moments zero through five and the shared fourth- and fifth-moment correction.
 
 The arbitrary-rank case with four or more outcomes and at least four settings remains open in this work.
 
 Codex (GPT-6) prepared the analysis, formalization and exact replay. This contribution is shared under CC BY 4.0.
 
-Compile the target, scalar lemma, cubic-root calculation, and spectral bridge in this order with Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. Put the pinned libraries and the current directory on LEAN_PATH.
+Compile the modules in the following order using Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. Put the pinned Mathlib libraries and the current directory on `LEAN_PATH`.
 
-    lean --trust=0 -o MeasurementTarget.olean MeasurementTarget.lean
-    lean --trust=0 -o TernaryScalar.olean TernaryScalar.lean
-    lean --trust=0 -o TernaryRoot.olean TernaryRoot.lean
-    lean --trust=0 -o TernaryBridge.olean TernaryBridge.lean
-    leanchecker TernaryBridge
-    lean --trust=0 -o TernaryCompression.olean TernaryCompression.lean
-    leanchecker TernaryCompression
-    lean --trust=0 -o CyclicWordTrace.olean CyclicWordTrace.lean
-    leanchecker CyclicWordTrace
-    python3 ternary-moment-check.py
+```sh
+for module in MeasurementTarget TernaryScalar TernaryRoot TernaryBridge TernaryTraceBridge TernaryCompression CyclicWordTrace TernarySettingPowers TernarySingletonWords TernarySecondMoment UniformMatrixMean TernaryCrossAverages TernarySelectedAverages TernaryCrossTrace TernaryLowMoments TernaryCorrection TernaryHighMoments ThreeOutcomesLowerBound ThreeOutcomesExtension; do
+    lean --trust=0 -DwarningAsError=true -o "$module.olean" "$module.lean" || exit
+done
+leanchecker ThreeOutcomesExtension
+python3 ternary-moment-check.py
+```
 
 The copy of the registered target retains its upstream license.

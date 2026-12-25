@@ -82,4 +82,20 @@ theorem trace_add_pow_five {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommSem
   rw [show (5 : R) = 1 + 1 + 1 + 1 + 1 by norm_num]
   simp only [add_mul, one_mul, add_assoc]
 
+private def cyclicThree : List (List Bool) :=
+  [([false,false,false], 1), ([false,false,true], 3),
+    ([false,true,true], 3), ([true,true,true], 1)].flatMap
+    fun (w, c) => List.replicate c w
+
+private theorem groupedThree : ((words 3).map canonical).Perm cyclicThree := by decide +kernel
+
+theorem trace_add_pow_three {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommSemiring R]
+    (A B : Matrix ι ι R) :
+    ((A + B) ^ 3).trace =
+      (A ^ 3).trace + 3 • (A ^ 2 * B).trace + 3 • (A * B ^ 2).trace + (B ^ 3).trace := by
+  rw [trace_power, (groupedThree.map (fun w => (evaluateWord A B w).trace)).sum_eq]
+  simp [cyclicThree, evaluateWord, pow_succ, Matrix.mul_assoc, add_assoc]
+  rw [show (3 : R) = 1 + 1 + 1 by norm_num]
+  simp only [add_mul, one_mul, add_assoc]
+
 end TernarySelected
