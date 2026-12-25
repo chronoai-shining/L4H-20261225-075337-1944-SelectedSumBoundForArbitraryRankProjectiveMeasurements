@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "remain valid at arbitrary outcome rank",
+      "id": "source-clause",
+      "lean_fragment": "∀ d : ℕ, 0 < d → ∀ P : dfKUMTuple k n d, dfKUMPVM P →\n        dfKUMSelectedSumLowerBound P lam ∧\n          ((∃ r : ℕ, dfKUMSpectral r P) → dfKUMMaximumSelectedNorm P = lam)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1911f550688435657c77c8288bafcfb22ffb857b",
+  "reading": {
+    "en": {
+      "contribution": "Extend the bound beyond rank one and preserve the printed spectral sufficient condition.",
+      "credit": "Designolle and Farkas formulate the conjecture. Separate working notes contain the local proof and the stronger equality characterization.",
+      "motivation": "The selected-sum maximum controls the upper estimate for generalized visibility.",
+      "statement": "Let $k,n\\geq2$ and $d>0$. Take any $k$ projective measurements with $n$ labelled outcomes on $\\mathbb C^d$. For $S_j=\\sum_xP_{j_x|x}$ set $M=\\max_{j\\in[n]^k}\\|S_j\\|_{\\mathrm{op}}$. Let $\\lambda_{k,n}$ be the largest real root of $\\mu_{k,n}(z)=(1-n^{-1}\\frac{d}{dz})^k z^n$. Then $M\\geq\\lambda_{k,n}$. If the tuple satisfies the spectral condition in Definition 2, then $M=\\lambda_{k,n}$. That condition requires some integer $r>0$ with $d=nr$, rank $r$ for every effect, and $\\det(zI-S_j)=\\mu_{k,n}(z)^r$ for every $j$.",
+      "title": "Selected-sum norm bound for projective measurements of arbitrary rank"
+    },
+    "zh": {
+      "contribution": "将下界推广到秩一之外，并保留原文给出的谱条件等号充分性。",
+      "credit": "Designolle 与 Farkas 提出猜想。独立工作笔记记录本地证明及更强的等号刻画。",
+      "motivation": "所选投影和的最大范数控制广义可见度的上估计。",
+      "statement": "取 $k,n\\geq2$ 和 $d>0$，并在 $\\mathbb C^d$ 上给定任意 $k$ 个各有 $n$ 个带标签结果的投影测量。对 $S_j=\\sum_xP_{j_x|x}$，令 $M=\\max_{j\\in[n]^k}\\|S_j\\|_{\\mathrm{op}}$。令 $\\lambda_{k,n}$ 为 $\\mu_{k,n}(z)=(1-n^{-1}\\frac{d}{dz})^k z^n$ 的最大实根。则 $M\\geq\\lambda_{k,n}$。若该测量族满足定义 2 的谱条件，则 $M=\\lambda_{k,n}$。这里谱条件要求存在整数 $r>0$，使 $d=nr$、每个效应的秩为 $r$，且每个 $j$ 都满足 $\\det(zI-S_j)=\\mu_{k,n}(z)^r$。",
+      "title": "任意秩投影测量的所选投影和范数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-075337-1944-SelectedSumBoundForArbitraryRankProjectiveMeasurements",
+  "review_scope": {
+    "boundary_cases": "The inequality allows zero effects and heterogeneous ranks. The spectral equality implication has a positive common rank.",
+    "correspondence": {
+      "conclusion": "The selected-sum maximum is at least the canonical root. Spectral membership implies equality.",
+      "correspondence": "A finite fold takes the maximum over all outcome strings. Spectral membership binds a positive integer common rank.",
+      "definitions": "The source polynomial, greatest real root, projective tuple, selected-sum operator norm and spectral condition are explicit.",
+      "hypotheses": "At least two settings and outcomes, positive finite dimension, projectivity, and no common-rank premise for the inequality.",
+      "reviewer": "site-review-7PqWrPkTFFjDJTb7FLqodVemttXBBYNEoFRj8Af_7Wg",
+      "scope": "The literal extension with the sufficient equality case. Full arbitrary-rank rigidity is a separate analytic strengthening.",
+      "source_statement": "The paragraph after Theorem 9 expects the theorem at arbitrary outcome rank."
+    },
+    "dependencies": "No incoming mathematical premise. The local written route uses an averaged Schur trace, inverse Jensen and the canonical polynomial recurrence.",
+    "domains": "Complex matrices on every nonzero finite dimension, finite outcome strings and a real comparison root.",
+    "nonvacuity": "Repeated coordinate measurements give examples of projective tuples in all allowed dimensions. Spectral pairs exist.",
+    "preparer": "site-publication-1911f550688435657c77c8288bafcfb22ffb857b",
+    "reviewer": "site-review-7PqWrPkTFFjDJTb7FLqodVemttXBBYNEoFRj8Af_7Wg",
+    "source_sha256": "f8df87f00d2ad2a478a4d5dc05118361e56e78f907985781b3e35b595fd8649c",
+    "target_digest": "90dd0ed5ba2a182240359cf1e04962db18c5ec4dd07568872313f0c427b3c943"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sébastien Designolle",
+      "Máté Farkas"
+    ],
+    "locator": "p. 7, Section V.A, paragraph after Theorem 9, arbitrary outcome rank",
+    "path": "README.md",
+    "prior_credit": "Designolle and Farkas pose the arbitrary-rank extension and supply the rank-one, pair, dichotomic and triple cases. The local inverse-Jensen proof is separate analytic evidence.",
+    "revision": "1911f550688435657c77c8288bafcfb22ffb857b",
+    "sha256": "f8df87f00d2ad2a478a4d5dc05118361e56e78f907985781b3e35b595fd8649c"
+  },
+  "source_digest": "f8df87f00d2ad2a478a4d5dc05118361e56e78f907985781b3e35b595fd8649c",
+  "sources": {
+    "README.md": {
+      "sha256": "f8df87f00d2ad2a478a4d5dc05118361e56e78f907985781b3e35b595fd8649c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\nabbrev dfKUMMatrix (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\nabbrev dfKUMTuple (k n d : ℕ) := Fin k → Fin n → dfKUMMatrix d\n\ndef dfKUMPOVM {k n d : ℕ} (A : dfKUMTuple k n d) : Prop :=\n  (∀ x a, (A x a).PosSemidef) ∧\n    ∀ x, (∑ a : Fin n, A x a) = 1\n\ndef dfKUMPVM {k n d : ℕ} (P : dfKUMTuple k n d) : Prop :=\n  dfKUMPOVM P ∧\n    (∀ x a, P x a * P x a = P x a) ∧\n    (∀ x a b, a ≠ b → P x a * P x b = 0)\n\nnoncomputable def dfKUMCycleSum {k n d : ℕ} (A : dfKUMTuple k n d)\n    (j : Fin k → Fin n) (x : Fin k) : dfKUMMatrix d := by\n  classical\n  exact\n    ∑ order ∈ (Finset.univ : Finset (Fin (k - 1) ↪ Fin k)).filter\n      (fun order => ∀ i, order i ≠ x),\n      A x (j x) *\n        (List.ofFn (fun i : Fin (k - 1) => A (order i) (j (order i)))).prod *\n        A x (j x)\n\nnoncomputable def dfKUMAlgebraic {k n d : ℕ} (A : dfKUMTuple k n d) : Prop :=\n  dfKUMPOVM A ∧\n    ∀ (j : Fin k → Fin n) (x : Fin k),\n      dfKUMCycleSum A j x =\n        (((k - 1).factorial : ℂ) / (n : ℂ) ^ (k - 1)) • A x (j x)\n\nnoncomputable def dfKUMMu (k n : ℕ) : Polynomial ℂ :=\n  ∑ i ∈ Finset.range (min k n + 1),\n    Polynomial.C\n        ((-1 : ℂ) ^ i * (i.factorial : ℂ) * (k.choose i : ℂ) *\n          (n.choose i : ℂ) / (n : ℂ) ^ i) *\n      Polynomial.X ^ (n - i)\n\nnoncomputable def dfKUMSpectral {k n d : ℕ} (r : ℕ)\n    (P : dfKUMTuple k n d) : Prop :=\n  0 < r ∧ d = n * r ∧ dfKUMPVM P ∧\n    (∀ x a, (P x a).rank = r) ∧\n    ∀ j : Fin k → Fin n, (∑ x : Fin k, P x (j x)).charpoly = dfKUMMu k n ^ r\n\nnoncomputable def dfKUMSelectedSum {k n d : ℕ} (P : dfKUMTuple k n d)\n    (j : Fin k → Fin n) : dfKUMMatrix d :=\n  ∑ x : Fin k, P x (j x)\n\nopen scoped Matrix.Norms.L2Operator\n\ndef dfKUMLargestRoot (k n : ℕ) (lam : ℝ) : Prop :=\n  IsGreatest { s : ℝ | (dfKUMMu k n).eval (s : ℂ) = 0 } lam\n\nnoncomputable def dfKUMMaximumSelectedNorm {k n d : ℕ}\n    (P : dfKUMTuple k n d) : ℝ :=\n  Finset.univ.fold max 0 (fun j : Fin k → Fin n => ‖dfKUMSelectedSum P j‖)\n\ndef dfKUMSelectedSumLowerBound {k n d : ℕ}\n    (P : dfKUMTuple k n d) (lam : ℝ) : Prop :=\n  lam ≤ dfKUMMaximumSelectedNorm P\n\n/-- The arbitrary-rank extension of the source inequality and its stated\nspectral sufficiency direction. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 2 ≤ k → 2 ≤ n →\n    ∃ lam : ℝ, dfKUMLargestRoot k n lam ∧\n      ∀ d : ℕ, 0 < d → ∀ P : dfKUMTuple k n d, dfKUMPVM P →\n        dfKUMSelectedSumLowerBound P lam ∧\n          ((∃ r : ℕ, dfKUMSpectral r P) → dfKUMMaximumSelectedNorm P = lam)\n",
+    "state": "preparing",
+    "target_digest": "90dd0ed5ba2a182240359cf1e04962db18c5ec4dd07568872313f0c427b3c943"
+  },
+  "target_id": "proposition"
+}

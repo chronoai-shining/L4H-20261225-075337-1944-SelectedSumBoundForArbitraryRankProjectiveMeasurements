@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "90dd0ed5ba2a182240359cf1e04962db18c5ec4dd07568872313f0c427b3c943",
-      "source": {
-        "revision": "1911f550688435657c77c8288bafcfb22ffb857b",
-        "path": "README.md",
-        "sha256": "f8df87f00d2ad2a478a4d5dc05118361e56e78f907985781b3e35b595fd8649c",
-        "authors": [
-          "Sébastien Designolle",
-          "Máté Farkas"
-        ],
-        "locator": "p. 7, Section V.A, paragraph after Theorem 9, arbitrary outcome rank",
-        "prior_credit": "Designolle and Farkas pose the arbitrary-rank extension and supply the rank-one, pair, dichotomic and triple cases. The local inverse-Jensen proof is separate analytic evidence."
-      },
       "reading": {
         "en": {
           "statement": "Let $k,n\\geq2$ and $d>0$. Take any $k$ projective measurements with $n$ labelled outcomes on $\\mathbb C^d$. For $S_j=\\sum_xP_{j_x|x}$ set $M=\\max_{j\\in[n]^k}\\|S_j\\|_{\\mathrm{op}}$. Let $\\lambda_{k,n}$ be the largest real root of $\\mu_{k,n}(z)=(1-n^{-1}\\frac{d}{dz})^k z^n$. Then $M\\geq\\lambda_{k,n}$. If the tuple satisfies the spectral condition in Definition 2, then $M=\\lambda_{k,n}$. That condition requires some integer $r>0$ with $d=nr$, rank $r$ for every effect, and $\\det(zI-S_j)=\\mu_{k,n}(z)^r$ for every $j$.",
@@ -36,7 +23,44 @@
           "title": "任意秩投影测量的所选投影和范数下界",
           "value": "形式化原文的任意秩范数下界及其给出的等号充分条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The inequality allows zero effects and heterogeneous ranks. The spectral equality implication has a positive common rank.",
+        "correspondence": {
+          "conclusion": "The selected-sum maximum is at least the canonical root. Spectral membership implies equality.",
+          "correspondence": "A finite fold takes the maximum over all outcome strings. Spectral membership binds a positive integer common rank.",
+          "definitions": "The source polynomial, greatest real root, projective tuple, selected-sum operator norm and spectral condition are explicit.",
+          "hypotheses": "At least two settings and outcomes, positive finite dimension, projectivity, and no common-rank premise for the inequality.",
+          "reviewer": "site-review-7PqWrPkTFFjDJTb7FLqodVemttXBBYNEoFRj8Af_7Wg",
+          "scope": "The literal extension with the sufficient equality case. Full arbitrary-rank rigidity is a separate analytic strengthening.",
+          "source_statement": "The paragraph after Theorem 9 expects the theorem at arbitrary outcome rank."
+        },
+        "dependencies": "No incoming mathematical premise. The local written route uses an averaged Schur trace, inverse Jensen and the canonical polynomial recurrence.",
+        "domains": "Complex matrices on every nonzero finite dimension, finite outcome strings and a real comparison root.",
+        "evidence": {
+          "audit_sha256": "6002aad5590b535313a3766e68f33b88cb737ca95381ef3c78882261f8b8e203",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f5cc7ac4089392adf1a9988822504e09df01d5c6bfe35ffd0cce3e9fcf6d26f"
+        },
+        "nonvacuity": "Repeated coordinate measurements give examples of projective tuples in all allowed dimensions. Spectral pairs exist.",
+        "preparer": "site-publication-1911f550688435657c77c8288bafcfb22ffb857b",
+        "reviewer": "site-review-7PqWrPkTFFjDJTb7FLqodVemttXBBYNEoFRj8Af_7Wg",
+        "source_sha256": "f8df87f00d2ad2a478a4d5dc05118361e56e78f907985781b3e35b595fd8649c",
+        "target_digest": "90dd0ed5ba2a182240359cf1e04962db18c5ec4dd07568872313f0c427b3c943"
+      },
+      "source": {
+        "authors": [
+          "Sébastien Designolle",
+          "Máté Farkas"
+        ],
+        "locator": "p. 7, Section V.A, paragraph after Theorem 9, arbitrary outcome rank",
+        "path": "README.md",
+        "prior_credit": "Designolle and Farkas pose the arbitrary-rank extension and supply the rank-one, pair, dichotomic and triple cases. The local inverse-Jensen proof is separate analytic evidence.",
+        "revision": "1911f550688435657c77c8288bafcfb22ffb857b",
+        "sha256": "f8df87f00d2ad2a478a4d5dc05118361e56e78f907985781b3e35b595fd8649c"
+      },
+      "state": "ready",
+      "target_digest": "90dd0ed5ba2a182240359cf1e04962db18c5ec4dd07568872313f0c427b3c943"
     }
   }
 }
