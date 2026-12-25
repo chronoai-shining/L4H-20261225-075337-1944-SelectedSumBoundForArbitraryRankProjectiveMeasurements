@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261225-075337-1944-SelectedSumBoundForArbitraryRankProjectiveMeasurements",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "90dd0ed5ba2a182240359cf1e04962db18c5ec4dd07568872313f0c427b3c943",
+      "source": {
+        "revision": "1911f550688435657c77c8288bafcfb22ffb857b",
+        "path": "README.md",
+        "sha256": "f8df87f00d2ad2a478a4d5dc05118361e56e78f907985781b3e35b595fd8649c",
+        "authors": [
+          "Sébastien Designolle",
+          "Máté Farkas"
+        ],
+        "locator": "p. 7, Section V.A, paragraph after Theorem 9, arbitrary outcome rank",
+        "prior_credit": "Designolle and Farkas pose the arbitrary-rank extension and supply the rank-one, pair, dichotomic and triple cases. The local inverse-Jensen proof is separate analytic evidence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k,n\\geq2$ and $d>0$. Take any $k$ projective measurements with $n$ labelled outcomes on $\\mathbb C^d$. For $S_j=\\sum_xP_{j_x|x}$ set $M=\\max_{j\\in[n]^k}\\|S_j\\|_{\\mathrm{op}}$. Let $\\lambda_{k,n}$ be the largest real root of $\\mu_{k,n}(z)=(1-n^{-1}\\frac{d}{dz})^k z^n$. Then $M\\geq\\lambda_{k,n}$. If the tuple satisfies the spectral condition in Definition 2, then $M=\\lambda_{k,n}$. That condition requires some integer $r>0$ with $d=nr$, rank $r$ for every effect, and $\\det(zI-S_j)=\\mu_{k,n}(z)^r$ for every $j$.",
+          "title": "Selected-sum norm bound for projective measurements of arbitrary rank",
+          "value": "Formalize the arbitrary-rank bound and the particular sufficient condition for equality stated in the source."
+        },
+        "zh": {
+          "statement": "取 $k,n\\geq2$ 和 $d>0$，并在 $\\mathbb C^d$ 上给定任意 $k$ 个各有 $n$ 个带标签结果的投影测量。对 $S_j=\\sum_xP_{j_x|x}$，令 $M=\\max_{j\\in[n]^k}\\|S_j\\|_{\\mathrm{op}}$。令 $\\lambda_{k,n}$ 为 $\\mu_{k,n}(z)=(1-n^{-1}\\frac{d}{dz})^k z^n$ 的最大实根。则 $M\\geq\\lambda_{k,n}$。若该测量族满足定义 2 的谱条件，则 $M=\\lambda_{k,n}$。这里谱条件要求存在整数 $r>0$，使 $d=nr$、每个效应的秩为 $r$，且每个 $j$ 都满足 $\\det(zI-S_j)=\\mu_{k,n}(z)^r$。",
+          "title": "任意秩投影测量的所选投影和范数下界",
+          "value": "形式化原文的任意秩范数下界及其给出的等号充分条件。"
+        }
+      }
+    }
+  }
 }
