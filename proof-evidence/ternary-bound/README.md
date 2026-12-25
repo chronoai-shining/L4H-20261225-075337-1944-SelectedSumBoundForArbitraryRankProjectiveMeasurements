@@ -52,7 +52,7 @@ If every \(S_j\) had norm strictly below \((k+r)/3\), then every eigenvalue \(t\
 
 ## Verification
 
-The supplied Lean files check the cubic-root calculation and the scalar moment-to-support argument. The matrix trace expansions and the crossing estimate above are given as a written proof. The independent exact-arithmetic replay computes every selection in two four-setting examples, including a system with unequal ranks and zero outcomes. It checks moments zero through five and the paired fourth- and fifth-moment corrections.
+The supplied Lean files check the cubic-root calculation and the scalar moment-to-support argument. Lean also checks the crossing estimate in TernaryCompression.lean and the two-matrix cyclic trace expansions at powers four and five in CyclicWordTrace.lean. The remaining formalization is to assemble the full moments of the sum over all settings from those ingredients. The independent exact-arithmetic replay computes every selection in two four-setting examples, including a system with unequal ranks and zero outcomes. It checks moments zero through five and the paired fourth- and fifth-moment corrections.
 
 The arbitrary-rank case with four or more outcomes and at least four settings remains open in this work.
 
@@ -65,6 +65,10 @@ Compile the target, scalar lemma, cubic-root calculation, and spectral bridge in
     lean --trust=0 -o TernaryRoot.olean TernaryRoot.lean
     lean --trust=0 -o TernaryBridge.olean TernaryBridge.lean
     leanchecker TernaryBridge
+    lean --trust=0 -o TernaryCompression.olean TernaryCompression.lean
+    leanchecker TernaryCompression
+    lean --trust=0 -o CyclicWordTrace.olean CyclicWordTrace.lean
+    leanchecker CyclicWordTrace
     python3 ternary-moment-check.py
 
 The copy of the registered target retains its upstream license.
